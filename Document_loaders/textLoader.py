@@ -3,11 +3,15 @@ from langchain.chat_models import init_chat_model
 from langchain_community.document_loaders import TextLoader
 from langchain_core.prompts import ChatPromptTemplate
 
+
 load_dotenv()
 
-data = TextLoader("Document_loaders/interview.txt", encoding="utf-8")
+data = TextLoader("Document_loaders/notes.txt", encoding="utf-8")
+
 docs = data.load()
 
+
+    
 template = ChatPromptTemplate.from_messages(
     [("system", "you are an AI that summarizes the text"), 
      ("human", "{data}")]

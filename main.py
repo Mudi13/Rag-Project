@@ -2,11 +2,19 @@ from dotenv import load_dotenv
 from langchain.chat_models import init_chat_model
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_core.prompts import ChatPromptTemplate
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 load_dotenv()
 
-data = PyPDFLoader("Document_loaders/GRU.pdf")
+data = PyPDFLoader("Document_loaders/deeplearning.pdf")
 docs = data.load()
+
+splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=200,
+)
+
+chunks = splitter.split_documents(docs)
 
 template = ChatPromptTemplate.from_messages(
     [("system", "you are an AI that summarizes the text"), 
